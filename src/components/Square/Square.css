@@ -1,17 +1,26 @@
 .square {
-  width: 96px;
-  height: 96px;
-  border: 2px solid #1f2933;
-  border-radius: 8px;
-  background: #ffffff;
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1;
-  color: #1f2933;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0 solid var(--pencil);
+  background: transparent;
   cursor: pointer;
   transition:
     background-color 150ms ease,
     transform 160ms var(--ease-out);
+}
+
+/* Traços do "#": linhas à direita das colunas 1 e 2 e abaixo das linhas 1 e 2 */
+.square:nth-child(3n + 1),
+.square:nth-child(3n + 2) {
+  border-right-width: 3px;
+}
+
+.square:nth-child(-n + 6) {
+  border-bottom-width: 3px;
 }
 
 .square:active {
@@ -19,22 +28,40 @@
 }
 
 .square:focus-visible {
-  outline: 3px solid #d97706;
-  outline-offset: 2px;
+  outline: 2px dashed var(--pen-blue);
+  outline-offset: -8px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .square:hover {
-    background: #e8e2d4;
+    background: rgba(59, 58, 54, 0.05);
   }
 }
 
-/* Símbolo entra com leve escala + opacidade (nunca a partir de scale(0)) */
+.square.highlighted {
+  background: var(--highlighter);
+}
+
 .square-mark {
   display: inline-block;
+  font-family: var(--font-marks);
+  font-weight: 700;
+  font-size: 4.6rem;
+  line-height: 1;
   animation: mark-in 180ms var(--ease-out);
 }
 
+.mark-x {
+  color: var(--pen-red);
+  transform: rotate(-4deg);
+}
+
+.mark-o {
+  color: var(--pen-blue);
+  transform: rotate(3deg);
+}
+
+/* Símbolo entra com leve escala + opacidade (nunca a partir de scale(0)) */
 @keyframes mark-in {
   from {
     opacity: 0;

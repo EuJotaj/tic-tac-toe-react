@@ -13,10 +13,12 @@ const WINNING_LINES = [
   [2, 4, 6],
 ]
 
+// Retorna o vencedor e as três casas da linha vencedora (ou null)
 function calculateWinner(squares) {
-  for (const [a, b, c] of WINNING_LINES) {
+  for (const line of WINNING_LINES) {
+    const [a, b, c] = line
     if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-      return squares[a]
+      return { player: squares[a], line }
     }
   }
   return null
@@ -26,7 +28,9 @@ function Board() {
   const [squares, setSquares] = useState(Array(9).fill(null))
   const [xIsNext, setXIsNext] = useState(true)
 
-  const winner = calculateWinner(squares)
+  const result = calculateWinner(squares)
+  const winner = result?.player ?? null
+  const winningLine = result?.line ?? []
   const isDraw = !winner && squares.every((square) => square !== null)
 
   function handleClick(index) {
@@ -57,13 +61,14 @@ function Board() {
 
   return (
     <div className="board">
-      <p className="status">{status}</p>
+      <p className={`status${winner ? ' status-win' : ''}`}>{status}</p>
 
       <div className="board-grid">
         {squares.map((value, index) => (
           <Square
             key={index}
             value={value}
+            highlighted={winningLine.includes(index)}
             onSquareClick={() => handleClick(index)}
           />
         ))}
