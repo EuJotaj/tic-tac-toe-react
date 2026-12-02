@@ -27,8 +27,34 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.new-game:hover {
-  background: #374151;
+/* Feedback de clique: o botão "afunda" levemente */
+.new-game:active {
+  transform: scale(0.97);
+}
+
+.new-game:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* Hover só em dispositivos com mouse (no toque o hover "gruda") */
+@media (hover: hover) and (pointer: fine) {
+  .new-game:hover {
+    background: #374151;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-game {
+    transition: background-color 150ms ease;
+  }
+
+  .new-game:active {
+    transform: none;
+  }
 }
